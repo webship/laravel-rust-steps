@@ -14,19 +14,9 @@ here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 app="${1:?Usage: test-app/apply.sh <app folder>}"
 [ -f "${app}/Cargo.toml" ] && [ -f "${app}/src/app.rs" ] || { echo "${app} is not an app of the installer (no Cargo.toml or src/app.rs)." >&2; exit 1; }
 cp -R "${here}/app/." "${app}/"
-python3 - "${app}/Cargo.toml" <<'PYEOF'
-import re, sys
-p = sys.argv[1]
-s = open(p).read()
-m = re.search(r'^tokio = \{ version = "([^"]+)", features = \[([^\]]*)\] \}$', s, re.M)
-if not m:
-    sys.exit('Cargo.toml has no tokio line with features: add "net" to its features by hand.')
-features = [f.strip().strip('"') for f in m.group(2).split(',') if f.strip()]
-if 'net' not in features:
-    features.append('net')
-    s = s[:m.start()] + 'tokio = { version = "%s", features = [%s] }' % (m.group(1), ', '.join('"%s"' % f for f in features)) + s[m.end():]
-    open(p, 'w').write(s)
-PYEOF
+cargo_toml="${app}/Cargo.toml"
+grep -qE '^tokio = \{.*features = \[' "${cargo_toml}" || { echo "Cargo.toml has no tokio line with features: add \"net\" to its features by hand." >&2; exit 1; }
+grep -qE '^tokio = \{.*"net"' "${cargo_toml}" || sed -i -E '/^tokio = \{/s/features = \[([^]]*)\]/features = [\1, "net"]/' "${cargo_toml}"
 css="${app}/resources/css/app.css"
 grep -q 'custom-variant dark' "${css}" || printf '\n@custom-variant dark (&:where(.dark, .dark *));\n' >> "${css}"
 echo "The test app is on ${app}."
