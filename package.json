@@ -1,0 +1,68 @@
+{
+  "name": "@webship-js/laravel-rust-steps",
+  "version": "2.0.0",
+  "description": "Cucumber step definitions and features for apps made with the official installer of the framework's Rust edition, a plugin for webship-js (Playwright and Cucumber): the installer app's own pages (welcome, health route, error pages, the debug page check) and, on a small test app of accounts pages shaped like the official starter kits, the session and its limits, registration refusals, the password reset through the mail, email verification, password confirmation and the settings pages. It brings @webship-js/laravel-steps along and shares its phrases.",
+  "main": "tests/step-definitions/laravel-rust-defaults.js",
+  "files": [
+    "tests/step-definitions/",
+    "tests/features/",
+    "test-app/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "cucumber-js --config cucumber.js",
+    "test:dry": "cucumber-js --config cucumber.js --dry-run",
+    "test:examples": "node tests/check-examples.js",
+    "test:paths": "node tests/check-paths.js",
+    "test:must-fail": "node tests/check-must-fail.js",
+    "test:debug-page": "CUCUMBER_TAGS='@debug-page and not @wip' cucumber-js --config cucumber.js",
+    "test:chromium": "BROWSER=chromium cucumber-js --config cucumber.js",
+    "test:firefox": "BROWSER=firefox cucumber-js --config cucumber.js",
+    "test:webkit": "BROWSER=webkit cucumber-js --config cucumber.js",
+    "test:headed": "HEADLESS=false cucumber-js --config cucumber.js",
+    "generate-reports": "generate-reports",
+    "test:fast": "SLOW_MO=0 cucumber-js --config cucumber.js"
+  },
+  "keywords": [
+    "webship-js",
+    "laravel",
+    "rust",
+    "cucumber",
+    "cucumber-js",
+    "playwright",
+    "bdd",
+    "testing",
+    "e2e",
+    "gherkin"
+  ],
+  "author": "Webship.co",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webship/laravel-rust-steps.git"
+  },
+  "bugs": {
+    "url": "https://github.com/webship/laravel-rust-steps/issues"
+  },
+  "homepage": "https://github.com/webship/laravel-rust-steps#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">= 24.0"
+  },
+  "dependencies": {
+    "@webship-js/laravel-steps": "^2.0.2"
+  },
+  "peerDependencies": {
+    "webship-js": "^2.0.16"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.0",
+    "webship-js": "^2.0.20"
+  },
+  "overrides": {
+    "@cucumber/cucumber": "^12"
+  }
+}
