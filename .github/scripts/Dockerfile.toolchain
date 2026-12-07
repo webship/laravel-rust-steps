@@ -1,0 +1,16 @@
+# The toolchain the app is made and built with: the installer's CLI, Rust (with a C linker) and Node.js, pinned.
+FROM debian:bookworm-slim
+ARG RUST_VERSION=1.100.1
+ARG NODE_VERSION=24.23.0
+ARG LARAVEL_CLI_VERSION=0.5.1
+ENV RUSTUP_HOME=/usr/local/rustup CARGO_HOME=/usr/local/cargo PATH=/usr/local/cargo/bin:$PATH
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends ca-certificates curl git xz-utils procps build-essential pkg-config \
+ && rm -rf /var/lib/apt/lists/* \
+ && curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain "${RUST_VERSION}" --no-modify-path \
+ && chmod -R a+rwX "${RUSTUP_HOME}" "${CARGO_HOME}" \
+ && curl -fsSL "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-x64.tar.xz" | tar -xJ -C /usr/local --strip-components=1 \
+ && curl -fsSL "https://github.com/laravel/cli-releases/releases/download/v${LARAVEL_CLI_VERSION}/laravel-cli-x86_64-unknown-linux-musl.tar.xz" | tar -xJ -C /usr/local/bin --strip-components=1 laravel-cli-x86_64-unknown-linux-musl/laravel
+# The crates and the build go to the work folder (CARGO_HOME there), so the image stays as it is built.
+ENV CARGO_HOME=/work/cargo PATH=/usr/local/cargo/bin:/work/cargo/bin:$PATH \
+    CARGO_BUILD_JOBS=2 CARGO_INCREMENTAL=0 CARGO_PROFILE_DEV_DEBUG=0 npm_config_cache=/work/npm-cache HOME=/work/home
