@@ -10,10 +10,12 @@ APP_PORT="${APP_PORT:-8000}"
 run() { docker exec "${NAME}-app" bash -c "$1" < /dev/null; }
 
 serve() {
-  run 'pkill -f "target/debug/webship-app serve" || true'
+  # The server writes its PID before it starts (a pattern match on its command line would also match the
+  # shell that looks for it).
+  run 'if [ -f /work/serve.pid ] ; then kill "$(cat /work/serve.pid)" 2> /dev/null || true ; rm -f /work/serve.pid ; fi'
   sleep 1
   docker exec -d -e APP_ENV="$1" -e APP_DEBUG="$2" -e SERVER_HOST=0.0.0.0 "${NAME}-app" \
-    bash -c 'cd app && exec ./target/debug/webship-app serve >> /work/serve.log 2>&1'
+    bash -c 'echo $$ > /work/serve.pid && cd app && exec ./target/debug/webship-app serve >> /work/serve.log 2>&1'
   for _ in $(seq 1 60); do
     curl -fs -o /dev/null "http://127.0.0.1:${APP_PORT}/up" && { echo "Served: APP_ENV=$1 APP_DEBUG=$2"; return 0; }
     sleep 1
