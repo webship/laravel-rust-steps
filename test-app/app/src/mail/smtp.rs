@@ -67,6 +67,6 @@ impl Transport for SmtpTransport {
         send_line(&mut reader, &message, "250").await?;
         let _ = send_line(&mut reader, "QUIT", "221").await;
 
-        Ok(SentMessage::new(format!("smtp-{}", laravel::now().timestamp_millis())))
+        Ok(SentMessage::new(format!("smtp-{}", laravel::now().timestamp().as_millisecond())))
     }
 }

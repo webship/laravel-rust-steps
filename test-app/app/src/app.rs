@@ -18,7 +18,7 @@ pub fn configure() -> ApplicationBuilder {
             // A plain SMTP mailer, for the mail catcher of a local or CI stack (MAIL_MAILER=smtp).
             config.set(SmtpConfig {
                 host: env.get("MAIL_HOST").unwrap_or_else(|| "127.0.0.1".to_owned()),
-                port: env.get("MAIL_PORT").and_then(|port| port.parse().ok()).unwrap_or(1025),
+                port: env.get("MAIL_PORT").and_then(|port: String| port.parse::<u16>().ok()).unwrap_or(1025),
             });
             config.mail.add_mailer("smtp", MailerConfig::custom("smtp"));
         })

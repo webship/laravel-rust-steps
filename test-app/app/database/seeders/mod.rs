@@ -31,7 +31,7 @@ pub async fn database() -> laravel::Result<()> {
         match User::query().filter(User::email.eq(&email)).first().await? {
             Some(mut user) => {
                 // A password the account already has keeps its hash, so seeding again ends no session.
-                if hash::check(&password, &user.password).await? {
+                if hash::check(&password, &user.password).await {
                     update!(user { name: &name, email_verified_at: verified_at }).await?;
                 } else {
                     update!(user { name: &name, email_verified_at: verified_at, password: &password }).await?;

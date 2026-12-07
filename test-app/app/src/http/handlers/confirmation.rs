@@ -10,7 +10,7 @@ use crate::http::middleware::{CONFIRMED_AT, CONFIRM_INTENDED};
 #[laravel::input]
 #[validate(authenticated)]
 pub struct Confirm {
-    #[validate(required, current_password(message = "The provided password was incorrect."))]
+    #[validate(required, current_password.message("The provided password was incorrect."))]
     password: Password,
 }
 
@@ -19,7 +19,7 @@ pub async fn show() -> Page {
 }
 
 pub async fn store(session: Session, Valid(_form): Valid<Confirm>) -> laravel::Result<Redirect> {
-    session.put(CONFIRMED_AT, laravel::now().timestamp());
+    session.put(CONFIRMED_AT, laravel::now().timestamp().as_second());
     if let Some(url) = session.get::<String>(CONFIRM_INTENDED) {
         session.forget(CONFIRM_INTENDED);
         return Ok(Redirect::to(url));

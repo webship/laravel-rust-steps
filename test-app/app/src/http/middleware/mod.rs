@@ -24,7 +24,7 @@ pub async fn require_password_confirmation(request: Request, next: Next) -> lara
     let session = request.session()?;
     let confirmed = session
         .get::<i64>(CONFIRMED_AT)
-        .is_some_and(|at| laravel::now().timestamp() - at < CONFIRMATION_LIFETIME);
+        .is_some_and(|at| laravel::now().timestamp().as_second() - at < CONFIRMATION_LIFETIME);
     if !confirmed {
         session.put(CONFIRM_INTENDED, request.url().to_string());
         return Ok(redirect!(confirmation::show).into_response());
