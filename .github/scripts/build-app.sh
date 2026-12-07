@@ -51,16 +51,20 @@ run 'test -f app/Cargo.toml' || { echo "The installer made no app." >&2; exit 1;
 run "cd app && cargo update -p laravel-rust --precise ${FRAMEWORK_VERSION}"
 run '/test-app/apply.sh app'
 
-cat >> "${SITE_DIR}/app/.env" <<ENV
-
-# Set by .github/scripts/build-app.sh
-DATABASE_URL=postgres://postgres@${NAME}-db/laravel
-MAIL_MAILER=smtp
-MAIL_HOST=${NAME}-mail
-MAIL_PORT=1025
-QUEUE_CONNECTION=sync
-APP_URL=http://127.0.0.1:${APP_PORT}
-ENV
+# Each key where the installer's .env has it (the first line of a key is the one the app reads), else at the end.
+dotenv_set() {
+  local file="$1" pair key ; shift
+  for pair in "$@" ; do
+    key="${pair%%=*}"
+    if grep -qE "^#? ?${key}=" "${file}" ; then
+      sed -i -E "0,/^#? ?${key}=.*/s||${pair//|/\\|}|" "${file}"
+    else
+      printf '%s\n' "${pair}" >> "${file}"
+    fi
+  done
+}
+dotenv_set "${SITE_DIR}/app/.env" "DATABASE_URL=postgres://postgres@${NAME}-db/laravel" MAIL_MAILER=smtp \
+  "MAIL_HOST=${NAME}-mail" MAIL_PORT=1025 QUEUE_CONNECTION=sync "APP_URL=http://127.0.0.1:${APP_PORT}"
 
 until docker exec "${NAME}-db" pg_isready -U postgres > /dev/null 2>&1; do sleep 1; done
 # The binary is named after the package in Cargo.toml (the installer names it after the app).
