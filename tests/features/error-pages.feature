@@ -15,10 +15,10 @@ Feature: Error pages
     And the response status code should be 404
     And the page should not show debug information
 
-  Scenario: A form sent from another site is refused with the expired page
+  Scenario: A form sent from another site is refused with the forbidden page
     Given I am an anonymous user
     When a page of another site sends a form to "/login"
-    Then I should see the 419 error page
+    Then I should see the 403 error page
     And I should not be logged in
 
   @critical

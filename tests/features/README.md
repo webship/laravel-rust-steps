@@ -15,7 +15,7 @@ replace the addresses, names and texts with those of your app.
 | `password-confirmation` | The password asked for in front of the security settings, a wrong one refused, the right one. |
 | `settings` | The profile (its details, a new name and the old one back, an address that is taken), the account deletion dialog refused, the password form (refusals and a save), the appearance. |
 | `navigation` | The sidebar, the user menu, the settings navigation and the current page. |
-| `error-pages` | The 404, 419, 405 and 500 pages, with no debug information. |
+| `error-pages` | The 404, 403, 405 and 500 pages, with no debug information. |
 | `health` | The health route. |
 | `accessibility` | An accessibility audit of the auth pages, the dashboard and the profile. |
 | `debug-page` | `@debug-page`, a lane of its own with `APP_DEBUG=true`: the debug page check on a real debug page (`@wip` until `@webship-js/laravel-steps` 2.0.3). |
