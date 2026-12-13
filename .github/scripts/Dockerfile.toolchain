@@ -2,7 +2,7 @@
 FROM debian:bookworm-slim
 ARG RUST_VERSION=1.100.1
 ARG NODE_VERSION=24.23.0
-ARG LARAVEL_CLI_VERSION=0.5.1
+ARG LARAVEL_CLI_VERSION=0.5.5
 ENV RUSTUP_HOME=/usr/local/rustup CARGO_HOME=/usr/local/cargo PATH=/usr/local/cargo/bin:$PATH
 RUN apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates curl git xz-utils procps build-essential pkg-config \

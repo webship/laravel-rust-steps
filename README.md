@@ -8,7 +8,7 @@ Playwright and Cucumber-js.
 
 **Both the Rust edition and this pack follow a beta.** Laravel for Rust is 0.x: releases before 1.0 may
 change its APIs and pages. This pack is proven on the versions pinned in
-[`.github/scripts/`](.github/scripts/) (CLI 0.5.1, framework 0.2.0, Rust 1.100.1, Node.js 24) and moves
+[`.github/scripts/`](.github/scripts/) (CLI 0.5.5, framework 0.3.0, Rust 1.100.1, Node.js 24) and moves
 with the betas.
 
 `@webship-js/laravel-rust-steps` covers two things:
