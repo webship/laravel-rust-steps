@@ -8,14 +8,14 @@ Playwright and Cucumber-js.
 
 **Both the Rust edition and this pack follow a beta.** Laravel for Rust is 0.x: releases before 1.0 may
 change its APIs and pages. This pack is proven on the versions pinned in
-[`.github/scripts/`](.github/scripts/) (CLI 0.5.1, framework 0.2.0, Rust 1.100.1, Node.js 24) and moves
+[`.github/scripts/`](.github/scripts/) (CLI 0.5.5, framework 0.3.0, Rust 1.100.1, Node.js 24) and moves
 with the betas.
 
 `@webship-js/laravel-rust-steps` covers two things:
 
 - **What the installer makes.** `laravel new <name> --rust` makes an app with a welcome page, a health
   route, a version route and the framework's error pages, and nothing else: no login, no
-  registration, no dashboard. The pack tests those pages: the welcome page, the 404, 405, 419 and 500
+  registration, no dashboard. The pack tests those pages: the welcome page, the 404, 403, 405 and 500
   pages, the health route, and the check that a live app shows no
   debug page (and that the debug page shows in debug mode).
 - **A test app of accounts pages.** The Rust edition has no starter kit yet: its documentation leaves the
@@ -171,7 +171,7 @@ under `node_modules/@webship-js/laravel-rust-steps/tests/features/`). They read 
 ### What the suite tests
 
 The welcome page and its link to the documentation, the version route (JSON) and the API's 404; the
-404, 419 (a form sent from another site), 405 and 500 pages with no debug information; the health
+404, 403 (a form sent from another site), 405 and 500 pages with no debug information; the health
 route; logging in with the form, a refused password, a page that needs a session, the session through
 a reload, logging out, "Remember me", the password field that shows its value on request; registration
 refused for an address that is taken, a confirmation that differs, a password the rules refuse, an
@@ -247,9 +247,10 @@ framework's guides write it:
   minutes." the line about their life.
 - The health route says "Application up" in its title only.
 - The error pages of the app are titled "Not Found · Laravel" (the code and the text in the page); 405
-  and 419 come from the framework's own page.
+  comes from the framework's own page. From framework 0.3.0 a form sent from another site gets a 403
+  ("CSRF token mismatch."), where 0.2.0 gave a 419.
 - The installer's welcome page has no "Log in" or "Register" link.
-- The Rust edition (0.2.0) has no maintenance mode: its app has no `down` or `up` command, so this pack
+- The Rust edition (0.3.0) has no maintenance mode: its app has no `down` or `up` command, so this pack
   ships no maintenance feature. It will when the edition has one.
 - Its debug page names a panic (`laravel::errors::panic::Panic`, "Panic location") and a `.rs` source line;
   `the page should show debug information` sees them from `@webship-js/laravel-steps` 2.0.3 on, so the
