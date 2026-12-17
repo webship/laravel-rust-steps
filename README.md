@@ -2,6 +2,10 @@
 
 # laravel-rust-steps
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/laravel-rust-steps) · [GitHub](https://github.com/webship/laravel-rust-steps) · [Issues](https://github.com/webship/laravel-rust-steps/issues) · [Releases](https://github.com/webship/laravel-rust-steps/releases) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions and features for testing apps of Laravel's Rust edition with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation harness built on
 Playwright and Cucumber-js.
@@ -189,6 +193,16 @@ Not tested: completing a registration (the suite never creates an account), veri
 good, deleting an account, and, until `@webship-js/laravel-steps` 2.0.3, the limit on login attempts and the
 debug page (`@wip`, see below).
 
+## Install
+
+```bash
+npm install --save-dev webship-js @webship-js/laravel-rust-steps
+```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-laravel-rust`](https://github.com/webship/workspace-laravel-rust) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-laravel-rust#install).
+
 ## The test app
 
 [`test-app/`](test-app/) is what the suite needs on top of the installer's app, and nothing more:
@@ -207,6 +221,17 @@ debug page (`@wip`, see below).
 
 `test-app/apply.sh <app folder>` puts it on a new app; the Webship Workspace plugin for the Rust edition
 does the same. It ships in the package too.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Laravel (Rust) (the build makes them with its own tools).
+
+| User | Role in Laravel (Rust) | What they can do |
+| --- | --- | --- |
+| `member` | verified email | Dashboard, settings |
+| `unverified` | unverified email | Kept on the verification notice |
+
+Roles as Laravel (Rust) documents them: https://laravel.com/docs/starter-kits
 
 ## Test users
 
