@@ -1,6 +1,6 @@
 {
   "name": "@webship-js/laravel-rust-steps",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Cucumber step definitions and features for apps made with the official installer of the framework's Rust edition, a plugin for webship-js (Playwright and Cucumber): the installer app's own pages (welcome, health route, error pages, the debug page check) and, on a small test app of accounts pages shaped like the official starter kits, the session and its limits, registration refusals, the password reset through the mail, email verification, password confirmation and the settings pages. It brings @webship-js/laravel-steps along and shares its phrases.",
   "main": "tests/step-definitions/laravel-rust-defaults.js",
   "files": [
