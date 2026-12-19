@@ -21,7 +21,7 @@ NAME="${BUILD_NAME:-laravel-rust-steps}"
 SITE_DIR="${SITE_DIR:-${root}/../laravel-rust-app}"
 APP_PORT="${APP_PORT:-8000}"
 MAIL_PORT="${MAIL_PORT:-8125}"
-FRAMEWORK_VERSION="${FRAMEWORK_VERSION:-0.3.0}"
+FRAMEWORK_VERSION="${FRAMEWORK_VERSION:-0.4.0}"
 IMAGE="${NAME}-toolchain:1"
 
 docker build -q -t "${IMAGE}" -f "${here}/Dockerfile.toolchain" "${here}" > /dev/null
